@@ -9,3 +9,10 @@ Yes, it will need to be made the authoritative DNS server for the domain you cho
 
 ### How do I make my Canarytokens Server the Authoritative DNS server for my domain?
 
+### Can I enable HSTS on my Canarytokens Server? i.e. auto redirect people to HTTPS instead of HTTP
+We don't want to force connections to `example.com` to upgrade to HTTPS because our Canarytokens will be using the same `example.com/token/img.jpg` and we do not want to force Canarytoken connections to upgrade to HTTPS (we have discussed this internally).
+
+The option here would be have to two separate domains, one for frontend and one for Canarytoken connections. The frontend domain, `example.com` could be setup to upgrade connections, while the Canarytoken connection domain, `example2.com` could be setup to not. 
+
+This would require some changes on the Nginx config side to route requests for different domains to different backend services (`frontend` or `switchboard`). We don't recommend going this route.
+
