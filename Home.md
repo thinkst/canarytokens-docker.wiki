@@ -9,6 +9,21 @@ Yes, it will need to be made the authoritative DNS server for the domain you cho
 
 ### How do I make my Canarytokens Server the Authoritative DNS server for my domain?
 
+### Name resolution is failing on Ubuntu 18.04
+We found that Ubuntu 18.04 had `systemd-resolved` enabled by default which would clash with our setup. You can disable it by:
+```
+sudo systemctl stop systemd-resolved
+sudo systemctl disable systemd-resolved
+```
+
+Another more manual solution would be to modify the `docker-compose.yml` (or `docker-compose-lets-encrypt.yml`) file like such. Under the section switchboard, change to:
+```
+ports:
+- "<EXTERNAL_IP>:53:53/tcp"
+- "<EXTERNAL_IP>:53:53/udp"
+```
+where <EXTERNAL_IP> is the public IP you want to access your docker from.
+
 ### Can I enable HSTS on my Canarytokens Server? i.e. auto redirect people to HTTPS instead of HTTP
 We don't want to force connections to `example.com` to upgrade to HTTPS because our Canarytokens will be using the same `example.com/token/img.jpg` and we do not want to force Canarytoken connections to upgrade to HTTPS (we have discussed this internally).
 
