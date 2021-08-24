@@ -7,7 +7,8 @@ Please note this wiki will discuss configuration issues with the docker setup of
 ### Does my Canarytokens Server need to be the Authoritative DNS server for my domain?
 Yes, it will need to be made the authoritative DNS server for the domain you choose. 
 
-### How do I make my Canarytokens Server the Authoritative DNS server for my domain?
+### How do I setup my Canarytokens Server's DNS correctly?
+We have created a step by step guide over [here](https://github.com/thinkst/canarytokens-docker/wiki/Setting-up-your-Canarytokens-DNS-correctly).
 
 ### Name resolution is failing on Ubuntu 18.04
 We found that Ubuntu 18.04 had `systemd-resolved` enabled by default which would clash with our setup. You can disable it by:
