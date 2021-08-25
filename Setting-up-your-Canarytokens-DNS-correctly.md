@@ -44,3 +44,35 @@ backend.com NS 10 ns1.frontend.com
 ```
 backend.com A SERVER_IP
 ```
+
+### Canarytokens Docker .env setup
+Continuing with the use of the above example domains; we can finally setup our Canarytokens docker environment variables to use these two domains. 
+
+In your `frontend.env`, you will need to have these values (I've left in some suggested values for the others):
+```
+CANARY_DOMAINS=backend.com
+CANARY_NXDOMAINS=backend.com
+CANARY_GOOGLE_API_KEY=<Google API key if you want Google Maps to work>
+CANARY_AWSID_URL=<AWS ID url to create AWS ID Canarytokens>
+CANARY_WEB_IMAGE_UPLOAD_PATH=/uploads
+CANARY_MAX_UPLOAD_SIZE=10485760
+CANARY_FRONTEND_LOG_SIZE=500000000
+CANARY_FRONTEND_LOG_COUNT=20
+```
+
+In your `switchboard.env`, you will need to have these values (again i've left in some suggested defaults):
+```
+CANARY_MAILGUN_DOMAIN_NAME=frontend.com
+CANARY_MAILGUN_API_KEY=<mailgun api key>
+CANARY_PUBLIC_IP=SERVER_IP
+CANARY_PUBLIC_DOMAIN=frontend.com
+CANARY_ALERT_EMAIL_FROM_ADDRESS=noreply@frontend.com
+CANARY_ALERT_EMAIL_FROM_DISPLAY=Canarytoken Mailer
+CANARY_ALERT_EMAIL_SUBJECT=Your Canarytoken was Triggered
+CANARY_IPINFO_API_KEY=<ip info api key for more ip information on alerts>
+CANARY_TOKEN_RETURN=fortune
+CANARY_WEB_IMAGE_UPLOAD_PATH=/uploads
+CANARY_MAX_HISTORY=10
+CANARY_SWITCHBOARD_LOG_SIZE=500000000
+CANARY_SWITCHBOARD_LOG_COUNT=20
+```
