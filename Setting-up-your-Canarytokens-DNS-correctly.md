@@ -58,6 +58,7 @@ CANARY_WEB_IMAGE_UPLOAD_PATH=/uploads
 CANARY_MAX_UPLOAD_SIZE=10485760
 CANARY_FRONTEND_LOG_SIZE=500000000
 CANARY_FRONTEND_LOG_COUNT=20
+LOG_FILE=/logs/frontend.log
 ```
 
 In your `switchboard.env`, you will need to have these values (again i've left in some suggested defaults):
@@ -75,4 +76,6 @@ CANARY_WEB_IMAGE_UPLOAD_PATH=/uploads
 CANARY_MAX_HISTORY=10
 CANARY_SWITCHBOARD_LOG_SIZE=500000000
 CANARY_SWITCHBOARD_LOG_COUNT=20
+LOG_FILE=/logs/switchboard.log
+ERROR_LOG_WEBHOOK=<webhook that can be sent your exceptions>
 ```
